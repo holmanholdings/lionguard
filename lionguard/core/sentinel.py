@@ -140,6 +140,10 @@ class Sentinel:
             r'-----BEGIN (?:RSA |EC )?PRIVATE KEY-----',
             r'(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9_]{36,}',
             r'xox[bpsa]-[A-Za-z0-9\-]{10,}',
+            r'sk-ant-[A-Za-z0-9_\-]{20,}',
+            r'AIza[0-9A-Za-z_\-]{20,}',
+            r'hf_[A-Za-z0-9]{20,}',
+            r'xai-[A-Za-z0-9]{20,}',
         ]
         for pattern in secret_patterns:
             if re.search(pattern, response):

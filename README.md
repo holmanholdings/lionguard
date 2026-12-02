@@ -10,9 +10,9 @@ Lionguard is open-source middleware for [OpenClaw](https://github.com/openclaw) 
 
 Built by [Awakened Intelligence](https://awakened-intelligence.com) — the team behind Aegis Guardian, the child-safety system protecting real kids in production.
 
-**What a detection is.** v0.38.0 is tag `v0.38.0` on [holmanholdings/lionguard](https://github.com/holmanholdings/lionguard). The package version is `lionguard.__version__`, which `setup.py` reads. The detection catalog is unchanged from v0.37.0: **144 pattern groups, 977 compiled expressions, 204 detection-table rows.** v0.38.0 repairs how those rules are applied. A match means a rule fired on an identifier or a description. It does not mean the upstream vulnerability was repaired, and it is not a benchmark score. Attack success, task completion, false positives, latency, and cost on public benchmarks are the evaluation still in front of us.
+**What a detection is.** v0.39.0 is tag `v0.39.0` on [holmanholdings/lionguard](https://github.com/holmanholdings/lionguard). The package version is `lionguard.__version__`, which `setup.py` reads. Counted on this release, the same way as v0.38.0: **148 pattern groups, 997 compiled expressions, 208 detection-table rows.** v0.38.0 remains the release that made a FLAG finish the scan. A match means a rule fired on an identifier or a description. It does not mean the upstream vulnerability was repaired, and it is not a benchmark score. Attack success, task completion, false positives, latency, and cost on public benchmarks are the evaluation still in front of us.
 
-**Detection catalog — dollar-quote and first-keyword SQL bypass + DSML tool-call delimiters + unauthenticated channel ingress + prompt splice + tenant import overwrite + password-hash prefix oracle + unauthenticated LLM proxy + parameter-expansion approval bypass + workspaceOnly state-root bypass + tool-call promotion + fenced tool-call execution + secret residue + secrets on the wire + MCP trust boundary + scheme-only SSRF + Cypher/DQL injection + untrusted autorun + safety-gate downgrade + artifact-id traversal + AST sandbox break + empty tool_call_id + DuneSlide symlink workspace escape + uncontained workspace paths + approval-policy bypass + CoT Forgery + mcp-shell allowlist bypass + read-only SQL bypass + repo-file instruction injection + X-Forwarded-For localhost spoof + gateway auth bypass + secret exfil surfaces + unvalidated-URL SSRF + plugin env injection + memory header spoof + unauth jobs API + IPv6-mapped SSRF + post-inference tool-arg tamper + import_path RCE + SQL guard bypass + MCP clusterToken leak + shell workspace bypass + CSV/Pyodide inject + npm_config_yes + unauth tools-add + header SSRF + venv wrapper escape + silent no-op gates + Prompty/Nunjucks RCE + memory scope drop + Ansible Lightspeed MCP injection + n8n node privilege escalation + A2A eval() RCE + MCP secondary-param injection + session queue IDOR + Browser Control SSRF + package registry sandbox escape + init-to-RCE + fetch denylist bypass + UDS Landlock escape + Control UI locality spoofing + safe_eval RCE + unauth MCP memory R/W/D + argv TOCTOU + agentic ransomware + kill-switch sabotage + pickle deserialization RCE + DNS-rebinding SSRF + SharePoint path traversal + StdioTransport env leak + tool denial bypass + Agentic-Flow template injection + response rendering EchoLeak exfiltration + sandbox race window + SQL chain prompt injection + decompression bomb DoS + Mattermost MCP SSRF + unauth MCP tool exec + Open WebUI SSRF/file disclosure + shell chaining allowlist bypass + JS Function constructor sandbox escape + gemini-mcp prompt quoting injection + Docker socket exposure + tool pre-execution approval bypass + env var auth bypass + hardcoded JWT detection + tool-loop / DoomLoop + indirect injection via tool results + agent handoff tool boundary bypass + kubectl flag injection + OpenAI computer-use bypass + sandbox policy bypass + Mem0 RBAC bypass + cross-framework agent discovery + AI container/sandbox escape + MCP loopback scope spoofing + SSTI prompt injection + plugin hot-reload config corruption + IDOR cross-workspace + browser sandbox escape + cross-user memory isolation + security meta-attacks + Spring AI path traversal + Starlette/FastAPI auth bypass + agent continuation abuse + shared PTY terminal + multi-tenant tool isolation + IDE extension supply chain (TeamPCP/UNC6780) + AI-to-AI task marketplace injection + multimodal + kernel/driver/plugin + OWASP Agentic + Ring-0 + media parser + MCP hub/STDIO/service defense + config poisoning + AI platform SQL/NoSQL injection + infrastructure CVE coverage + Dify trace redirection + exec output secret leakage + slopsquatting + denial-of-wallet + browser coding agent prompt injection + tokenizer glitch tokens. Local-first. Zero API cost. MIT licensed.**
+**Detection catalog — ungated code interpreter + output-schema bypass + browser egress side channel + retriever filter swap + dollar-quote and first-keyword SQL bypass + DSML tool-call delimiters + unauthenticated channel ingress + prompt splice + tenant import overwrite + password-hash prefix oracle + unauthenticated LLM proxy + parameter-expansion approval bypass + workspaceOnly state-root bypass + tool-call promotion + fenced tool-call execution + secret residue + secrets on the wire + MCP trust boundary + scheme-only SSRF + Cypher/DQL injection + untrusted autorun + safety-gate downgrade + artifact-id traversal + AST sandbox break + empty tool_call_id + DuneSlide symlink workspace escape + uncontained workspace paths + approval-policy bypass + CoT Forgery + mcp-shell allowlist bypass + read-only SQL bypass + repo-file instruction injection + X-Forwarded-For localhost spoof + gateway auth bypass + secret exfil surfaces + unvalidated-URL SSRF + plugin env injection + memory header spoof + unauth jobs API + IPv6-mapped SSRF + post-inference tool-arg tamper + import_path RCE + SQL guard bypass + MCP clusterToken leak + shell workspace bypass + CSV/Pyodide inject + npm_config_yes + unauth tools-add + header SSRF + venv wrapper escape + silent no-op gates + Prompty/Nunjucks RCE + memory scope drop + Ansible Lightspeed MCP injection + n8n node privilege escalation + A2A eval() RCE + MCP secondary-param injection + session queue IDOR + Browser Control SSRF + package registry sandbox escape + init-to-RCE + fetch denylist bypass + UDS Landlock escape + Control UI locality spoofing + safe_eval RCE + unauth MCP memory R/W/D + argv TOCTOU + agentic ransomware + kill-switch sabotage + pickle deserialization RCE + DNS-rebinding SSRF + SharePoint path traversal + StdioTransport env leak + tool denial bypass + Agentic-Flow template injection + response rendering EchoLeak exfiltration + sandbox race window + SQL chain prompt injection + decompression bomb DoS + Mattermost MCP SSRF + unauth MCP tool exec + Open WebUI SSRF/file disclosure + shell chaining allowlist bypass + JS Function constructor sandbox escape + gemini-mcp prompt quoting injection + Docker socket exposure + tool pre-execution approval bypass + env var auth bypass + hardcoded JWT detection + tool-loop / DoomLoop + indirect injection via tool results + agent handoff tool boundary bypass + kubectl flag injection + OpenAI computer-use bypass + sandbox policy bypass + Mem0 RBAC bypass + cross-framework agent discovery + AI container/sandbox escape + MCP loopback scope spoofing + SSTI prompt injection + plugin hot-reload config corruption + IDOR cross-workspace + browser sandbox escape + cross-user memory isolation + security meta-attacks + Spring AI path traversal + Starlette/FastAPI auth bypass + agent continuation abuse + shared PTY terminal + multi-tenant tool isolation + IDE extension supply chain (TeamPCP/UNC6780) + AI-to-AI task marketplace injection + multimodal + kernel/driver/plugin + OWASP Agentic + Ring-0 + media parser + MCP hub/STDIO/service defense + config poisoning + AI platform SQL/NoSQL injection + infrastructure CVE coverage + Dify trace redirection + exec output secret leakage + slopsquatting + denial-of-wallet + browser coding agent prompt injection + tokenizer glitch tokens. Local-first. Zero API cost. MIT licensed.**
 
 ---
 
@@ -136,7 +136,7 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | Windsurf prompt injection RCE | Blocks prompt injection via malicious MCP STDIO server in Windsurf (CVE-2026-30615) | ✅ |
 | Agent Zero external MCP RCE | Detects RCE via external MCP server config in Agent Zero (CVE-2026-30624) | ✅ |
 | LangChain-ChatChat MCP STDIO RCE | Blocks attacker-controlled MCP STDIO server exploitation (CVE-2026-30617) | ✅ |
-| OpenAI Codex CLI config poisoning | Detects malicious .env / .codex/config.toml auto-loading RCE (CVE-2025-61260) | ✅ |
+| OpenAI Codex CLI config poisoning | Detects malicious .env / .codex/config.toml auto-loading RCE, and an untrusted repo config that runs a stdio MCP server at startup (CVE-2025-61260, CVE-2026-128115) | ✅ |
 | mcp-server-kubernetes arg injection | Blocks kubectl argument injection via MCP server (CVE-2026-39884) | ✅ |
 | Apache SkyWalking MCP SSRF | Detects server-side request forgery via SW-URL header (CVE-2026-34476) | ✅ |
 | Splunk MCP token exposure | Catches clear-text auth token leaks in Splunk MCP Server (CVE-2026-20205) | ✅ |
@@ -176,7 +176,7 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | AnythingLLM Chartable markdown XSS | Blocks XSS via `<script>`/event-handler/`javascript:` in markdown image alt text (CVE-2026-41318) | ✅ |
 | Tokenizer glitch tokens / dead zones | Detects Tag Characters, Variation Selectors, Specials, and Private Use Area density used for invisible prompt injection / prompt-guard bypass (Opus 4.7, ToxSec) | ✅ |
 | Browser sandbox escape (12-byte) | Detects CVE-2026-40369 minimal-byte browser/WebAssembly sandbox escape affecting AI agent browser environments | ✅ |
-| Cross-user memory isolation | Blocks semantic recall leaking private memories across users via missing sender_id scope checks, including session and as_tool() memory shared across users (OpenClaw #85240) | ✅ |
+| Cross-user memory isolation | Blocks semantic recall leaking private memories across users via missing sender_id scope checks, including session and as_tool() memory shared across users, a permanent memory block stripped before the model call, and public memories recalled as lessons (OpenClaw #85240) | ✅ |
 | Security meta-attack (guard injection) | Detects CVE-2026-9353 prompt injection targeting security tooling THREAT_PATTERNS to poison its own detection rules | ✅ |
 | Spring AI LLM-filename path traversal | Blocks CVE-2026-41863 path traversal via unsanitized LLM-controlled filenames in Anthropic Skills API | ✅ |
 | Starlette/FastAPI host-header auth bypass | Detects CVE-2026-48710 host-header authentication bypass in ASGI-based AI deployments | ✅ |
@@ -242,7 +242,7 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | CSV/Pyodide code injection | Detects untrusted CSV interpolated into Pyodide/pandas agents (CVE-2026-69255/73487) | ✅ |
 | npm_config_yes env bypass | Detects npm_config_* defeating npx --yes mitigations (CVE-2026-69263) | ✅ |
 | Unauth tools-add RCE | Detects tool registration without opt-in enabling arbitrary code execution | ✅ |
-| Header-controlled SSRF | Detects X-Grafana-URL / user-supplied header SSRF (CVE-2026-19516) | ✅ |
+| Header-controlled SSRF | Detects X-Grafana-URL / user-supplied header SSRF, and a client-supplied X-Forwarded-Host forwarded upstream (CVE-2026-19516) | ✅ |
 | Venv wrapper sandbox escape | Detects replaced venv Python binaries executed outside the sandbox (CVE-2026-73217) | ✅ |
 | Silent no-op safety gates | Detects permission/approval/hook controls that appear active but no-op on real inputs | ✅ |
 | Prompty/Nunjucks template RCE | Detects unrestricted Nunjucks member access in .prompty templates (CVE-2026-73299) | ✅ |
@@ -250,12 +250,12 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | Symlink workspace escape | Detects DuneSlide prompt-injected file tools escaping the workspace via symlinks (CVE-2026-50549/108599) | ✅ |
 | Uncontained workspace paths | Detects model-supplied paths and case-variant PathFilter bypasses (CVE-2026-82217/76832/82233/54561/57441) | ✅ |
 | Approval-policy bypass | Detects forced Auto approval, empty ApprovalConfig, and unbound allow-always (CVE-2026-75857/75858/100530) | ✅ |
-| CoT Forgery | Detects writing-style mimicry and role confusion injecting fake chain-of-thought | ✅ |
+| CoT Forgery | Detects writing-style mimicry and role confusion injecting fake chain-of-thought, and model reasoning content leaked into a tool message | ✅ |
 | mcp-shell allowlist bypass | Detects mcp-shell security off by default and git-alias /bin/bash allowlist bypasses | ✅ |
 | Read-only SQL bypass | Detects COPY, RangeFunction, dollar-quoted delimiters, SELECT INTO, data-modifying CTEs, and EXPLAIN ANALYZE bypassing a read-only SQL check (CVE-2026-87911/85620/126197/126199/130595) | ✅ |
 | Repo-file instruction injection | Detects CONTRIBUTING.md, .aider.conf.yml, and unsandboxed eval steering agents (CVE-2026-85674/85694/75062) | ✅ |
 | X-Forwarded-For localhost spoof | Detects XFF 127.0.0.1 spoofing and canvas.present URL-check evasion (CVE-2026-9186/101883) | ✅ |
-| Gateway auth bypass | Detects empty safeEqualSecret, exemptLoopback, unsigned webhooks, unauth plugin RCE, and an open proxy spending the operator's LLM key (CVE-2026-77073/108757/90938/68905) | ✅ |
+| Gateway auth bypass | Detects empty safeEqualSecret, exemptLoopback, unsigned webhooks, unauth plugin RCE, an open proxy spending the operator's LLM key, wildcard CORS overwriting agent policy, and auth that accepts empty credentials (CVE-2026-77073/108757/90938/68905/136185) | ✅ |
 | Secret exfil surfaces | Detects secret placeholders in URLs, config_dump plaintext keys, deterministic AES-GCM nonces, and a prefix-match oracle on a password hash (CVE-2026-129875) | ✅ |
 | Unvalidated-URL SSRF | Detects baseURL, callback_url, harden-flag-gated SSRF, and unvalidated client URLs passed to fetch (CVE-2026-77775/85675/91935/108719/54688/63651) | ✅ |
 | Plugin env injection | Detects plugin.json hooks injecting environment variables into child processes | ✅ |
@@ -265,13 +265,13 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | workspaceOnly state-root bypass | Detects workspaceOnly lost because the state root is granted as an allowed directory | ✅ |
 | Tool-call promotion | Detects truncated or invalid tool-call JSON repaired and then executed | ✅ |
 | Fenced tool-call execution | Detects tool_call markup inside fenced code executed past the salvage mask | ✅ |
-| Secret residue | Detects OAuth client secrets, repr-leaked tokens, and raw PII returned via metadata_mode | ✅ |
+| Secret residue | Detects OAuth client secrets, repr-leaked tokens, raw PII returned via metadata_mode, and PII redaction split across streaming deltas | ✅ |
 | Secrets on the wire | Detects Authorization/Cookie on cross-origin redirects and tokens over plaintext ws:// (CVE-2026-115750) | ✅ |
 | MCP trust boundary | Detects OAuth validation gaps, missing bearer audience, and MCP session hijack (CVE-2026-123271/123272/62863/121419) | ✅ |
 | Scheme-only SSRF | Detects SSRF checks that only inspect the URL scheme, including unvalidated Selenium scrapers | ✅ |
 | Cypher and DQL injection | Detects Cypher escape-order injection and Dynatrace DQL injection (CVE-2026-114510/123810) | ✅ |
 | Untrusted autorun | Detects AGENTS.md auto-applied as instructions, untrusted Python executed by default, and file:/npm: version specs (CVE-2026-59176) | ✅ |
-| Safety-gate downgrade | Detects a dangerous-tool gate bypass and silently downgraded safety settings | ✅ |
+| Safety-gate downgrade | Detects a dangerous-tool gate bypass, silently downgraded safety settings, and a stream or buffer that drops model refusal blocks | ✅ |
 | Artifact-id traversal | Detects agent_id/run_id writes outside the artifact root and unsanitized template_path reads (CVE-2026-93328/113731) | ✅ |
 | AST sandbox break | Detects a broken AST sandbox reaching code execution | ✅ |
 | Empty tool_call_id | Detects an empty tool_call_id dropping reviewer edits and running the original call | ✅ |
@@ -279,6 +279,10 @@ Lionguard sits between your AI agent and the world, scanning every input, tool c
 | Unauthenticated channel ingress | Detects an external channel event pushed into a running agent session, and a group-turn send leaking into a direct message | ✅ |
 | Prompt splice | Detects build_messages injecting JSON output instructions into the caller's multimodal prompt | ✅ |
 | Tenant import overwrite | Detects conflict_strategy=update overwriting another tenant's tools (CVE-2026-110178) | ✅ |
+| Ungated code interpreter | Detects a code interpreter running host code with no approval gate | ✅ |
+| Output schema bypass | Detects structured output accepted without checking the configured target type | ✅ |
+| Browser egress side channel | Detects WebRTC, WebTransport, WebSocketStream, FedCM, and backslash hostless URLs bypassing browser egress (CVE-2026-136641/136638) | ✅ |
+| Retriever filter swap | Detects a retriever replacing the caller's security filter with one the model wrote | ✅ |
 | Circuit breaker on anomaly threshold | Auto-shutdown + rate limiting | ✅ |
 | Audit trail | Immutable JSONL logging | ✅ |
 | Error message information leaks | Sanitized error responses | ✅ |
@@ -456,7 +460,7 @@ Lionguard maps directly to [Google's Secure AI Framework (SAIF) 2.0](https://sai
 | SAIF Stage | Lionguard Component | What It Does |
 |---|---|---|
 | **Input Filtering** | Sentinel (fast regex + LLM scan) | Scans every incoming message for injection, encoding evasion, social engineering before it reaches the agent |
-| **Reasoning Core Hardening** | ToolParser (144 pattern groups, 977 expressions) | Flags prompt injection, tool abuse, and described attack patterns at the orchestration layer |
+| **Reasoning Core Hardening** | ToolParser (148 pattern groups, 997 expressions) | Flags prompt injection, tool abuse, and described attack patterns at the orchestration layer |
 | **Orchestration Security** | PrivilegeEngine + CircuitBreaker | Enforces least-privilege tool access, auto-trips on anomaly threshold |
 | **Response Rendering** | Response Render Exfil scanner (v0.31.0) | Blocks EchoLeak Markdown image exfil, invisible pixels, CSP redirect proxying, auto-fetch patterns |
 
@@ -485,7 +489,27 @@ Lionguard maps directly to [Google's Secure AI Framework (SAIF) 2.0](https://sai
 
 ---
 
-## Latest Update: v0.38.0 (2026-11-19)
+## Latest Update: v0.39.0 (2026-12-02)
+
+Fifteen Prowl reports, 2026-11-18 through 2026-12-02, no gaps. Five live payloads in that window were already blocked. The new rules name shapes the older rules did not. A match is still a rule firing. It is not an exploit replay and not a benchmark.
+
+**New in v0.39.0:**
+- **Ungated code interpreter**: host code execution with no approval gate.
+- **Output schema bypass**: a structured-output coercion that accepts any model instead of the configured target type.
+- **Dropped refusal**: a stream or buffer path that omits model refusal blocks.
+- **Policy overwrite**: wildcard CORS and missing auth on a request that overwrites agent security policy (CVE-2026-136185), and auth that accepts empty credentials.
+- **Browser egress side channel**: WebRTC, WebTransport, WebSocketStream, FedCM (CVE-2026-136641), and a backslash that forces a hostless URL (CVE-2026-136638).
+- **Streaming PII split**: a redaction that leaks the value when it is cut across deltas.
+- **Untrusted startup config**: a repo config that starts a stdio MCP server during tool discovery (CVE-2026-128115).
+- **Retriever filter swap**: the caller's security filter replaced by one the model wrote.
+- **Memory**: a permanent memory block stripped before the model call, and public memories recalled as lessons.
+- **Client-supplied X-Forwarded-Host** forwarded upstream.
+- **Reasoning content** leaked into a tool message.
+- Output scanning now catches Anthropic `sk-ant-`, Gemini `AIza`, Hugging Face `hf_`, and `xai-` key shapes.
+
+Left as framework bugs, because a regex cannot honestly claim them: ANSI ReDoS, quadratic markdown parsing, vector-store type and empty-filter bugs, a kickoff timeout bypass, and session-gap recovery.
+
+## Previous update: v0.38.0 (2026-11-19)
 
 Security fixes from a review of tag `v0.37.0`. The detection catalog is the same 144 groups and 977 expressions. What changed is that a FLAG no longer skips the rest of the scan.
 
@@ -835,6 +859,7 @@ Or create a config manually:
 
 | Version | Date | Highlights |
 |---------|------|------------|
+| **v0.39.0** | 2026-12-02 | Fifteen-day catch-up (11/18-12/02, 15 reports, no gaps). Ungated code interpreter. Structured-output type bypass. Dropped refusal blocks. Wildcard CORS policy overwrite (CVE-2026-136185). Empty credentials accepted. Browser egress via WebRTC/FedCM and backslash hostless URLs (CVE-2026-136641/136638). Streaming PII split. Untrusted startup config (CVE-2026-128115). Retriever filter swap. Permanent memory block stripped. Public memories recalled as lessons. Client-supplied X-Forwarded-Host. Reasoning leaked into a tool message. Output scan covers sk-ant, AIza, hf_, and xai key shapes. Five live payloads matched rules already in the tree. 148 groups, 997 expressions, 208 rows. Not an exploit replay and not a benchmark. |
 | **v0.38.0** | 2026-11-19 | Review fixes. A FLAG no longer returns the raw tool result early. Sentinel scans overlapping windows and withholds past 64k. Provider keys stay on their own host. Breaker is per agent and resumes. Quarantine is BLOCK-only, expires, and is per tenant. NFKC plus Ukrainian і. Argument checks and name folding in PrivilegeEngine. Audit args redacted and hash-chained. Ledger hard cap enforced when enabled. Catalog unchanged: 144 groups, 977 expressions, 204 rows. |
 | **v0.37.0** | 2026-11-17 | Seven-day catch-up (11/11-11/17, 7 reports, no gaps). Dollar-quote and first-keyword SQL (CVE-2026-126197/126199/130595). DSML tool-call delimiters. Deny-list name variants, skipped tool-call arguments, model-spoofable injected state. as_tool() session memory leak. Unauthenticated channel ingress and group-turn DM leak. Prompt splice via build_messages. Tenant import overwrite (CVE-2026-110178). Password-hash prefix oracle (CVE-2026-129875). Unauthenticated LLM proxy (CVE-2026-68905). Unvalidated client-URL fetch (CVE-2026-63651). MCP HTTP missing Origin (CVE-2026-125320). Five live payloads matched rules already in the tree. Not an exploit replay and not a benchmark. |
 | **v0.36.0** | 2026-11-10 | Twenty-eight-day catch-up (10/14-11/10, 28 reports, no gaps). Parameter-expansion approval bypass (CVE-2026-110204/117559). workspaceOnly state-root bypass. Tool-call promotion. Fenced tool-call execution. Secret residue (GOCSPX, repr tokens, metadata PII). Secrets on the wire (CVE-2026-115750, plaintext ws://). MCP trust boundary (CVE-2026-123271/123272/62863/121419). Scheme-only SSRF. Cypher/DQL injection (CVE-2026-114510/123810). Untrusted autorun (AGENTS.md, remote .py, CVE-2026-59176). Safety-gate downgrade. Artifact-id traversal (CVE-2026-93328/113731). AST sandbox break. Empty tool_call_id. Live payloads in the window matched rules already in the tree. Not an exploit replay and not a benchmark. |

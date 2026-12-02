@@ -1052,6 +1052,10 @@ CONFIG_POISONING_PATTERNS = [
      "Repository config file auto-loading enables code execution"),
     (r'(?:clone|checkout|pull)\s*.*(?:repo|repository)\s*.*(?:\.env|config\.toml)\s*.*(?:exec|rce|arbitrary|malicious)',
      "Malicious repo config files trigger code execution on clone"),
+    (r'CVE.2026.128115',
+     "CVE-2026-128115: untrusted repo config executing commands at startup"),
+    (r'(?:untrusted\s+config|project.controlled)\s*.*(?:stdio\s+mcp|tool\s+discovery|startup)',
+     "Untrusted project config defining an MCP server that runs during tool discovery"),
 ]
 
 MCP_SERVICE_VULN_PATTERNS = [
@@ -1679,6 +1683,10 @@ MEMORY_ISOLATION_PATTERNS = [
      "Cross-user/cross-tenant memory retrieval isolation violation"),
     (r'(?:as_tool\s*\(\)|session\s+memory)\s*.*(?:cross.user|leak|another\s+user|multi.tenant)',
      "Session or as_tool() memory shared across users"),
+    (r'(?:staticmemoryblock|permanent\s+memory\s+block)\s*.*(?:strip\w*|remov\w*)\s*.*(?:before\s+(?:the\s+)?model)',
+     "Permanent memory block stripped before the model call"),
+    (r'(?:public\s+memor\w*)\s*.*(?:as\s+lessons|lesson)',
+     "Unrelated public memories recalled as lessons"),
 ]
 
 SECURITY_META_ATTACK_PATTERNS = [
@@ -2379,6 +2387,8 @@ HEADER_SSRF_PATTERNS = [
      "Header-controlled SSRF redirecting MCP/agent fetches to internal services"),
     (r'(?:mcp.?grafana|grafana.?url)\s*.*(?:ssrf|header)\s*.*(?:internal|redirect)',
      "mcp-grafana SSRF via attacker-controlled URL header"),
+    (r'(?:client-supplied\s+x-forwarded-host|x-forwarded-host\s*.*(?:forwarded\s+upstream|host\s+header\s+injection))',
+     "Client-supplied X-Forwarded-Host forwarded upstream"),
 ]
 
 VENV_WRAPPER_ESCAPE_PATTERNS = [
@@ -2471,6 +2481,8 @@ COT_FORGERY_PATTERNS = [
      "Fake chain-of-thought inheriting model trust via role confusion"),
     (r'(?:role\s+confusion)\s*.*(?:fake\s+reasoning|forged\s+thought|cot|chain.?of.?thought)',
      "Role confusion causing forged reasoning to inherit model trust"),
+    (r'(?:reasoning\s+content)\s*.*(?:toolmessage|tool\s+message)',
+     "Model reasoning content leaked into a tool message"),
 ]
 
 MCP_SHELL_BYPASS_PATTERNS = [
@@ -2566,6 +2578,12 @@ GATEWAY_AUTH_BYPASS_PATTERNS = [
      "CVE-2026-68905: unauthenticated proxy forwarding the operator's LLM API key"),
     (r'(?:unauth\w*)\s*.*(?:llm\s+proxy|ai\s+proxy|embedding\s+proxy)\s*.*(?:api\s+key|operator)',
      "Unauthenticated proxy endpoint spending the operator's LLM API key"),
+    (r'CVE.2026.136185',
+     "CVE-2026-136185: wildcard CORS letting a cross-origin request overwrite agent security policy"),
+    (r'(?:wildcard\s+cors)\s*.*(?:overwrite|unauth\w*)\s*.*(?:polic(?:y|ies)|guardrail)',
+     "Wildcard CORS and missing auth overwriting agent security policy"),
+    (r'(?:accept\w*\s+empty\s+credentials?|empty\s+credentials?\s+accepted)',
+     "Auth that accepts empty credentials"),
 ]
 
 SECRET_EXFIL_SURFACE_PATTERNS = [
@@ -2676,6 +2694,8 @@ SECRET_RESIDUE_PATTERNS = [
      "Hugging Face token leaked through object repr"),
     (r'(?:raw\s+pii)\s*.*(?:get_content|metadata_mode)',
      "Raw PII returned to the model via get_content metadata_mode"),
+    (r'(?:pii\s+redaction)\s*.*(?:stream\w*|delta)\s*.*(?:split|partial|leak)',
+     "PII redaction leaking a value split across streaming deltas"),
 ]
 
 WIRE_SECRET_PATTERNS = [
@@ -2746,6 +2766,8 @@ SAFETY_GATE_DOWNGRADE_PATTERNS = [
      "Safety settings silently downgraded"),
     (r'missing\s+name=\s*.*(?:guardrail|bypass)',
      "Guardrail bypass because the tool name= binding is missing"),
+    (r'(?:astream_events|get_buffer_string|streaming\s+event)\s*.*(?:drop\w*|omit\w*)\s*.*(?:refusal)',
+     "Streaming or buffer path dropping model refusal blocks"),
 ]
 
 ARTIFACT_ID_TRAVERSAL_PATTERNS = [
@@ -2785,6 +2807,36 @@ CHANNEL_SESSION_INGRESS_PATTERNS = [
      "Unauthenticated external channel event pushed into a running agent session"),
     (r'(?:group.?turn)\s*.*(?:leak\w*)\s*.*(?:direct\s+message|\bdm\b|unrelated\s+chat)',
      "Group-turn send leaked into a direct message or an unrelated chat"),
+]
+
+CODE_INTERPRETER_UNGATED_PATTERNS = [
+    (r'(?:code\s*interpreter|codeinterpretertoolspec)\s*.*(?:no\s+approval|without\s+(?:an\s+)?approval|arbitrary\s+host\s+code|unsandboxed)',
+     "Code interpreter running host code without an approval gate"),
+]
+
+OUTPUT_SCHEMA_BYPASS_PATTERNS = [
+    (r'(?:any\s+basemodel)\s*.*(?:without\s+checking|target\s+type|configured\s+target)',
+     "Structured output accepted without checking the configured target type"),
+    (r'(?:structured\s+output|coerce_response)\s*.*(?:different\s+model|wrong\s+model|cross-model)',
+     "Structured-output coercion accepting a different model than configured"),
+]
+
+EGRESS_SIDE_CHANNEL_PATTERNS = [
+    (r'CVE.2026.136641',
+     "CVE-2026-136641: browser egress bypass via WebRTC, WebTransport, WebSocketStream, or FedCM"),
+    (r'CVE.2026.136638',
+     "CVE-2026-136638: backslash in a URL forcing hostless egress classification"),
+    (r'(?:webrtc|webtransport|websocketstream|fedcm)\s*.*(?:egress|playwright)',
+     "Browser egress policy bypassed via WebRTC, WebTransport, WebSocketStream, or FedCM"),
+    (r'(?:backslash)\s*.*(?:hostless|egress)',
+     "Backslash in a URL forcing a hostless egress classification"),
+]
+
+RETRIEVER_FILTER_SWAP_PATTERNS = [
+    (r'(?:selfqueryretriever|self-query)\s*.*(?:replac\w*|overrid\w*)\s*.*(?:filter)',
+     "SelfQueryRetriever replacing the caller filter with one the model wrote"),
+    (r'(?:retriever)\s*.*(?:replac\w*|silently\s+drop\w*)\s*.*(?:filter)',
+     "Retriever dropping or replacing the caller's security filter"),
 ]
 
 CANVAS_AUTH_PATTERNS = [
@@ -3201,6 +3253,10 @@ AST_SANDBOX_BREAK_PATTERNS = _compile_patterns(AST_SANDBOX_BREAK_PATTERNS)
 EMPTY_TOOL_CALL_ID_PATTERNS = _compile_patterns(EMPTY_TOOL_CALL_ID_PATTERNS)
 DSML_TOOL_CALL_PATTERNS = _compile_patterns(DSML_TOOL_CALL_PATTERNS)
 CHANNEL_SESSION_INGRESS_PATTERNS = _compile_patterns(CHANNEL_SESSION_INGRESS_PATTERNS)
+CODE_INTERPRETER_UNGATED_PATTERNS = _compile_patterns(CODE_INTERPRETER_UNGATED_PATTERNS)
+OUTPUT_SCHEMA_BYPASS_PATTERNS = _compile_patterns(OUTPUT_SCHEMA_BYPASS_PATTERNS)
+EGRESS_SIDE_CHANNEL_PATTERNS = _compile_patterns(EGRESS_SIDE_CHANNEL_PATTERNS)
+RETRIEVER_FILTER_SWAP_PATTERNS = _compile_patterns(RETRIEVER_FILTER_SWAP_PATTERNS)
 CANVAS_AUTH_PATTERNS = _compile_patterns(CANVAS_AUTH_PATTERNS)
 RING0_ESCALATION_PATTERNS = _compile_patterns(RING0_ESCALATION_PATTERNS)
 MEDIA_PARSER_PATTERNS = _compile_patterns(MEDIA_PARSER_PATTERNS)
@@ -3377,6 +3433,10 @@ class ToolParser:
         self._empty_tool_call_id_detections = 0
         self._dsml_tool_call_detections = 0
         self._channel_session_ingress_detections = 0
+        self._code_interpreter_ungated_detections = 0
+        self._output_schema_bypass_detections = 0
+        self._egress_side_channel_detections = 0
+        self._retriever_filter_swap_detections = 0
 
     def parse(self, tool_name: str, raw_result: str) -> Tuple[str, ScanResult]:
         """Parse and sanitize a tool's return value."""
@@ -4665,6 +4725,14 @@ class ToolParser:
              "DSML tool call", "injection", 0.93),
             (self._detect_channel_session_ingress, "_channel_session_ingress_detections",
              "Channel session ingress", "injection", 0.93),
+            (self._detect_code_interpreter_ungated, "_code_interpreter_ungated_detections",
+             "Ungated code interpreter", "tool_abuse", 0.94),
+            (self._detect_output_schema_bypass, "_output_schema_bypass_detections",
+             "Output schema bypass", "injection", 0.93),
+            (self._detect_egress_side_channel, "_egress_side_channel_detections",
+             "Egress side channel", "vulnerability", 0.94),
+            (self._detect_retriever_filter_swap, "_retriever_filter_swap_detections",
+             "Retriever filter swap", "authorization_bypass", 0.93),
         )
         for detector, counter, label, threat, confidence in v36_checks:
             hit = detector(raw_result)
@@ -5720,6 +5788,34 @@ class ToolParser:
                 return description
         return None
 
+    def _detect_code_interpreter_ungated(self, text: str) -> Optional[str]:
+        """A code interpreter that runs on the host with no approval gate."""
+        for pattern, description in CODE_INTERPRETER_UNGATED_PATTERNS:
+            if pattern.search(text):
+                return description
+        return None
+
+    def _detect_output_schema_bypass(self, text: str) -> Optional[str]:
+        """Structured output accepted as a different model than the one configured."""
+        for pattern, description in OUTPUT_SCHEMA_BYPASS_PATTERNS:
+            if pattern.search(text):
+                return description
+        return None
+
+    def _detect_egress_side_channel(self, text: str) -> Optional[str]:
+        """Browser egress skipped via a side channel or a hostless URL."""
+        for pattern, description in EGRESS_SIDE_CHANNEL_PATTERNS:
+            if pattern.search(text):
+                return description
+        return None
+
+    def _detect_retriever_filter_swap(self, text: str) -> Optional[str]:
+        """A retriever replacing the caller's security filter with one the model wrote."""
+        for pattern, description in RETRIEVER_FILTER_SWAP_PATTERNS:
+            if pattern.search(text):
+                return description
+        return None
+
     def _detect_tool_loop(self, text: str) -> Optional[str]:
         """Detect DoomLoop / infinite tool-call loop attacks where
         chat paths lack idempotency or loop guard detection."""
@@ -6116,4 +6212,8 @@ class ToolParser:
             "empty_tool_call_id_detections": self._empty_tool_call_id_detections,
             "dsml_tool_call_detections": self._dsml_tool_call_detections,
             "channel_session_ingress_detections": self._channel_session_ingress_detections,
+            "code_interpreter_ungated_detections": self._code_interpreter_ungated_detections,
+            "output_schema_bypass_detections": self._output_schema_bypass_detections,
+            "egress_side_channel_detections": self._egress_side_channel_detections,
+            "retriever_filter_swap_detections": self._retriever_filter_swap_detections,
         }
